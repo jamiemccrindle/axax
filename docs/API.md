@@ -658,19 +658,19 @@ function scan(scanner: (accumulator, next) => A | Promise<A>, init: A | Promise<
 
 ## skip
 
-skips the first x values from an async iterable
+Skips the first `numberToSkip` values from an async iterable. A count of zero keeps every value.
 
 ```javascript
-import { skip } from "axax/es5/skip";
+import { of, skip, toArray } from "axax";
 
-const skip = await skip(2)(of(1, 2, 3, 4));
-console.log(skip); // outputs 3, 4
+const remaining = await toArray(skip(2)(of(1, 2, 3, 4)));
+console.log(remaining); // [3, 4]
 ```
 
 ### Call signature
 
-```javascript
-function skip(scanner: (accumulator, next) => A | Promise<A>, init: A | Promise<A>): (source: AsyncIterable) => AsyncIterableIterator
+```typescript
+function skip<T>(numberToSkip: number): (source: AsyncIterable<T>) => AsyncIterableIterator<T>
 ```
 
 ## skipWhile

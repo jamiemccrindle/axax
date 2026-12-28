@@ -28,6 +28,5 @@ export { count } from "./count";
 export { sum } from "./sum";
 export { debounce } from "./debounce";
 export { skip } from "./skip";
-export { skipWhile } from "./skipWhile";
+export { skipWhile } from "./skipwhile";
 export { wait } from "./wait";
-
